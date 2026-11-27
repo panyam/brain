@@ -85,3 +85,13 @@ helper (goldmark + bluemonday) as a shared stack component, or exposing one from
   `http.ResponseController`) and `Flush`.
 - **Status**: Resolved (→ servicekit v0.1.5). Logged because the failure mode generalises: any
   middleware in the stack that wraps a ResponseWriter should be checked for the same interface loss.
+
+## goapplib Drawer: no responsive, accessible sheet
+- **Needed by**: notation (the viewer's tags and collections panel, panyam/notation#337)
+- **Date identified**: 2026-11-27
+- **Stopgap used**: a native `<dialog>` with `showModal()` in notation's `NotationViewerPage.html`.
+  It's a bottom sheet below `sm` and a right-side drawer above. The browser handles Escape, focus and the backdrop.
+- **Notes**: `templates/components/Drawer.html` has separate `Drawer` and `DrawerRight` templates,
+  with nothing to choose between them by width. It doesn't move focus in or back out. Its swipe code
+  applies `translateY` to right drawers too, and binds only to panels present when the template is included.
+- **Status**: Open. Push a dialog-based `Sheet` down when a second page needs a panel.
